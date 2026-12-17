@@ -1,0 +1,15 @@
+{
+  "seed": 42,
+  "epochs": 250,
+  "intent_count": 35,
+  "source_rows": 418,
+  "empty_rows_excluded": 1,
+  "conflicting_rows_excluded": 2,
+  "same_label_duplicate_rows_excluded": 19,
+  "train_rows": 319,
+  "train_correct": 319,
+  "train_accuracy": 1.0,
+  "test_rows": 77,
+  "test_correct": 48,
+  "test_accuracy": 0.6233766233766234
+}

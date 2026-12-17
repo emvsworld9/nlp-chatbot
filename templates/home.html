@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Zain · Campus FAQ chatbot</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='main.css') }}">
+</head>
+<body>
+  <main>
+    <header>
+      <p class="eyebrow">PORTFOLIO DEMO <span aria-hidden="true">/</span> NATURAL LANGUAGE PROCESSING</p>
+      <h1>Zain</h1>
+      <p class="subtitle">A chatbot for campus questions.</p>
+    </header>
+    <section class="panel" aria-labelledby="ask">
+      <h2 id="ask">Ask Zain</h2>
+      <p class="hint" id="hint">Try a question in English about the library, sports or campus facilities.</p>
+      <form method="post" action="{{ url_for('home') }}">
+        <label for="question">Your question</label>
+        <div class="controls">
+          <input id="question" name="user" type="text" value="{{ message|default('') }}" placeholder="Is there a library?" maxlength="{{ max_message }}" required aria-describedby="hint">
+          <button type="submit">Send</button>
+        </div>
+      </form>
+      {% if error %}
+        <p class="error" role="alert">{{ error }}</p>
+      {% elif reply %}
+        <article class="reply" aria-labelledby="reply-label">
+          <p class="reply-meta"><strong id="reply-label">Zain</strong>{% if intent %}<span>Detected intent: {{ intent }}</span>{% endif %}</p>
+          <p>{{ reply }}</p>
+        </article>
+      {% endif %}
+    </section>
+    <footer>Unofficial student project. For current campus information, check with the university.</footer>
+  </main>
+</body>
+</html>
